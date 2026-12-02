@@ -1472,3 +1472,57 @@ mark.mdv-hit-active {
 
 .mdv-landing-links { margin-top: var(--sp-4); font-size: 13px; }
 .mdv-landing-links a { color: var(--mdv-accent); }
+
+/* 图片版品牌标识 */
+img.mdv-brand-mark { padding: 0; background: #fff; object-fit: cover; }
+
+/* ================= 计算本（.slvr） ================= */
+#mdv-landing-calc { padding: var(--sp-3) var(--sp-6); border: 1px solid var(--mdv-accent); border-radius: var(--r-sm); background: transparent; color: var(--mdv-accent); font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; }
+/* 计算本铺满顶栏以下的整个窗口 */
+body[data-kind="calc"] #mdv-layout { max-width: none; margin: 0; gap: 0; }
+body[data-kind="calc"] #mdv-content { max-width: none; width: 100%; margin: 0; padding: 0; }
+.mdv-calc { display: flex; flex-direction: column; height: calc(100vh - 56px); width: 100%; }
+.mdv-calc-bar { display: flex; align-items: center; gap: 8px; padding: 8px 16px; border-bottom: 1px solid var(--mdv-border); }
+.mdv-calc-hint { flex: 1; font-size: 12px; color: #888; }
+.mdv-calc-btn { padding: 4px 14px; border: 1px solid var(--mdv-border); border-radius: 6px; background: transparent; color: inherit; font: inherit; font-size: 13px; cursor: pointer; }
+.mdv-calc-body { flex: 1; min-height: 0; overflow: auto; display: grid; grid-template-columns: minmax(0, 1fr) clamp(130px, 28%, 380px); grid-auto-rows: minmax(100%, max-content); }
+.mdv-calc-editor { position: relative; min-width: 0; }
+.mdv-calc-mirror, .mdv-calc-input { margin: 0; padding: 14px 16px; font: 15px/28px "SF Mono", Menlo, Consolas, "PingFang SC", monospace; letter-spacing: 0; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-all; box-sizing: border-box; tab-size: 4; }
+.mdv-calc-mirror { min-height: 100%; padding-bottom: 42px; pointer-events: none; }
+.mdv-calc-line { min-height: 28px; }
+.mdv-calc-input { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; outline: 0; resize: none; overflow: hidden; background: transparent; color: transparent; caret-color: var(--mdv-fg); }
+.mdv-calc-var { color: #2f9e44; }
+.mdv-calc-num { color: #1c7ed6; }
+.mdv-calc-comment { color: #999; }
+.mdv-calc-heading { font-weight: 700; color: var(--mdv-accent); }
+.mdv-calc-results { position: relative; border-left: 1px solid var(--mdv-border); background: rgba(127, 127, 127, 0.07); overflow: hidden; }
+.mdv-calc-result { position: absolute; left: 0; right: 0; height: 28px; padding: 0 12px; border: 0; background: transparent; color: inherit; font: 600 15px/28px "SF Mono", Menlo, Consolas, monospace; text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; }
+.mdv-calc-result:hover { background: rgba(127, 127, 127, 0.16); }
+.mdv-calc-saved { color: #999; font-weight: 400; }
+.mdv-calc-foot { display: flex; justify-content: flex-end; padding: 12px 16px; border-top: 1px solid var(--mdv-border); background: var(--mdv-surface); font-size: 17px; font-weight: 700; }
+
+/* ================= 顶栏与首页版式 ================= */
+/* 只对文档类内容有意义的按钮，在首页和 PDF / 图片 / 画图 / 计算本里收起 */
+body:not([data-kind="markdown"]) #mdv-present-btn,
+body:not([data-kind="markdown"]) #mdv-find-btn,
+body:not([data-kind="markdown"]) #mdv-export-pdf-btn,
+body:not([data-kind="markdown"]) #mdv-export-html-btn,
+body:not([data-kind="markdown"]) #mdv-style-btn,
+body:not([data-kind="markdown"]) .mdv-toolbar-sep { display: none; }
+body[data-kind="none"] #mdv-refresh-btn { display: none; }
+#mdv-toolbar button { white-space: nowrap; }
+@media (max-width: 1100px) {
+  #mdv-toolbar .mdv-btn-txt { display: none; }
+  #mdv-toolbar button { padding: 0 9px; }
+}
+@media (max-width: 600px) {
+  .mdv-brand-name { display: none; }
+}
+.mdv-landing-card { max-width: 640px; width: 100%; }
+.mdv-landing-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp-3); }
+/* 扩展版首页的路径输入框独占一行；按钮等高 */
+.mdv-landing-card .mdv-path-row { width: 100%; }
+.mdv-landing-actions button { height: 46px; padding-top: 0; padding-bottom: 0; }
+.mdv-landing-card p.mdv-landing-links { margin: var(--sp-6) 0 0; }
+.mdv-features { gap: var(--sp-2); }
+.mdv-features li { padding: 5px 12px; border: 1px solid var(--mdv-border); border-radius: 999px; }

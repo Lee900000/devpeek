@@ -33,3 +33,6 @@
   transition: background var(--transition);
 }
 #mdv-path-go:hover { background: var(--mdv-accent-hover); }
+
+.mdv-html-note { position: fixed; right: 16px; bottom: 16px; z-index: 20; display: flex; align-items: center; gap: 10px; max-width: min(640px, calc(100% - 32px)); padding: 8px 12px; border-radius: 8px; border: 1px solid var(--mdv-border); background: var(--mdv-surface); box-shadow: var(--shadow-md); font-size: 12px; }
+.mdv-html-note button { padding: 3px 10px; border: 1px solid var(--mdv-border); border-radius: 6px; background: transparent; color: inherit; font: inherit; cursor: pointer; white-space: nowrap; }

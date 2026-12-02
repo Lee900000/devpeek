@@ -15,19 +15,22 @@
 
     <link id="mdv-hljs-light" rel="stylesheet" href="lib/hljs-light.css" />
     <link id="mdv-hljs-dark" rel="stylesheet" href="lib/hljs-dark.css" disabled />
-    <link rel="stylesheet" href="app.css?v=27" />
+    <link rel="stylesheet" href="app.css?v=30" />
   </head>
-  <body>
+  <body data-kind="none">
     <!-- 统一顶栏：品牌 + Tab + 操作 -->
     <header id="mdv-topbar">
       <div class="mdv-brand">
-        <span class="mdv-brand-mark">D</span>
+        <img class="mdv-brand-mark" src="icons/icon128.png" alt="" />
         <span class="mdv-brand-name">DevPeek</span>
       </div>
       <div id="mdv-tabs" hidden></div>
       <div id="mdv-toolbar">
         <button id="mdv-open-btn" title="打开 .md 文件">
           <span class="mdv-btn-ico">📂</span><span class="mdv-btn-txt">打开</span>
+        </button>
+        <button id="mdv-calc-btn" title="新建计算本（.slvr）">
+          <span class="mdv-btn-ico">🧮</span><span class="mdv-btn-txt">计算本</span>
         </button>
         <button id="mdv-filepanel-btn" title="管理本地文件夹">
           <span class="mdv-btn-ico">🗂</span><span class="mdv-btn-txt">文件夹</span>
@@ -65,10 +68,13 @@
     <!-- 落地页 / 空状态 -->
     <div id="mdv-landing">
       <div class="mdv-landing-card">
-        <div class="mdv-logo">📄</div>
+        <div class="mdv-logo"><img src="icons/icon128.png" alt="DevPeek" width="88" height="88" /></div>
         <h1>DevPeek 开发者预览器</h1>
-        <p>把 <code>.md</code> / <code>.pdf</code> / <code>.html</code> / 图片 拖到这里，或直接粘贴文件路径。</p>
-        <button id="mdv-landing-open">选择文件</button>
+        <p>把文件拖到这里，或直接粘贴文件路径。</p>
+        <div class="mdv-landing-actions">
+          <button id="mdv-landing-open">选择文件</button>
+          <button id="mdv-landing-calc">🧮 新建计算本</button>
+        </div>
         <ul class="mdv-features">
           <li>🧭 目录 TOC</li>
           <li>📄 PDF 展示</li>
@@ -79,6 +85,7 @@
           <li>📊 Excel / CSV</li>
           <li>✏️ Excalidraw 预览与编辑</li>
           <li>🧪 接口 Mock</li>
+          <li>🧮 计算本 .slvr</li>
         </ul>
         <p class="mdv-landing-links"><a href="about.html">功能介绍</a> · <a href="help.html">使用与安装</a> · <a href="privacy.html">隐私政策</a></p>
       </div>
@@ -103,7 +110,7 @@
     <input
       id="mdv-file-input"
       type="file"
-      accept=".md,.markdown,.mdown,.mkd,.mdx,.txt,.pdf,.html,.htm,.png,.jpg,.jpeg,.gif,.webp,.svg,.bmp,.avif,.ico,.xmind,.excalidraw,.sql,.json,.jsonc,.yml,.yaml,.toml,.ini,.conf,.cfg,.properties,.env,.xml,.plist,.sh,.bash,.zsh,.diff,.patch,.log,.lock,.xlsx,.xlsm,.csv,.tsv,.numbers,text/plain,text/markdown,application/pdf,text/html,image/*"
+      accept=".md,.markdown,.mdown,.mkd,.mdx,.txt,.pdf,.html,.htm,.png,.jpg,.jpeg,.gif,.webp,.svg,.bmp,.avif,.ico,.xmind,.excalidraw,.slvr,.sql,.json,.jsonc,.yml,.yaml,.toml,.ini,.conf,.cfg,.properties,.env,.xml,.plist,.sh,.bash,.zsh,.diff,.patch,.log,.lock,.xlsx,.xlsm,.csv,.tsv,.numbers,text/plain,text/markdown,application/pdf,text/html,image/*"
       multiple
       hidden
     />
@@ -112,14 +119,16 @@
     <script src="lib/purify.min.js"></script>
     <script src="lib/highlight.min.js"></script>
     <script src="lib/mermaid.min.js"></script>
-    <script src="lib/filetree-core.js?v=9"></script>
+    <script src="lib/filetree-core.js?v=10"></script>
     <script src="lib/xmind-core.js?v=1"></script>
     <script src="lib/excalidraw-core.js?v=2"></script>
     <script src="lib/canvas-view.js?v=4"></script>
     <script src="lib/excalidraw-edit.js?v=2"></script>
+    <script src="lib/soulver-core.js?v=1"></script>
+    <script src="lib/soulver-view.js?v=1"></script>
     <script src="lib/mock-api.js?v=3"></script>
     <script src="lib/sheet-core.js?v=1"></script>
-    <script src="app.js?v=37"></script>
+    <script src="app.js?v=39"></script>
     <script src="filemanager.js?v=5"></script>
     <script src="embed.js?v=1"></script>
   </body>

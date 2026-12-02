@@ -24,7 +24,7 @@ function swap(find, replace) {
 }
 swap('<link rel="manifest" href="manifest.webmanifest" />', "");
 swap("</head>", '  <link rel="stylesheet" href="viewer_extra.css" />\n  </head>');
-swap('<button id="mdv-landing-open">', '<div class="mdv-path-row">\n          <input id="mdv-path-input" type="text" spellcheck="false" placeholder="/Users/you/doc.md" />\n          <button id="mdv-path-go">展示</button>\n        </div>\n        <button id="mdv-landing-open">');
+swap('<div class="mdv-landing-actions">', '<div class="mdv-path-row">\n          <input id="mdv-path-input" type="text" spellcheck="false" placeholder="/Users/you/doc.md" />\n          <button id="mdv-path-go">展示</button>\n        </div>\n        <div class="mdv-landing-actions">');
 swap('<script src="app.js', '<script src="html-sandbox-host.js"></script>\n    <script src="app.js');
 swap("</body>", '  <script src="viewer_extra.js"></script>\n  </body>');
 html = html.replace(/\?v=\d+/g, "");

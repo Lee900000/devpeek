@@ -26,10 +26,13 @@
       </ol>
       <div class="scroll"><table>
         <tr><th>场景</th><th>行为</th></tr>
-        <tr><td>把受支持的本地文件拖进 Chrome（标签栏、地址栏或空白页）</td><td>自动进入查看器</td></tr>
+        <tr><td>在 Chrome 打开本地 Markdown、JSON、SQL、配置、XMind、Excalidraw、计算本、表格</td><td>自动进入查看器</td></tr>
+        <tr><td>本地 HTML、PDF、图片、纯文本等浏览器本来能看的</td><td>保持浏览器默认展示；点扩展图标改用查看器</td></tr>
         <tr><td>把文件拖进查看器页面</td><td>直接加载，可多个、用标签切换</td></tr>
         <tr><td>网页上的 .md 链接</td><td>原地渲染</td></tr>
       </table></div>
+      <h2>HTML 页面的样式和脚本</h2>
+      <p>在扩展查看器里拖入或「打开」单个 HTML 时，如果页面引用了旁边的 CSS、JS、字体或图片，点右下角提示里的「授权所在文件夹」，选择同时包含页面和资源的目录。脚本运行时动态加载的文件和大部分外部脚本不支持，这类页面请用 Chrome 直接打开。来历不明的 HTML 建议不要在扩展里打开。</p>
       <h2>Excalidraw 操作</h2>
       <div class="scroll"><table>
         <tr><th>操作</th><th>方法</th></tr>
@@ -37,6 +40,8 @@
         <tr><td>缩放</td><td>Ctrl/⌘ + 滚轮、捏合、<code>+</code> <code>-</code>；<code>0</code> 回到 100%，<code>Shift+1</code> 看全图</td></tr>
         <tr><td>编辑</td><td>左下角「编辑」。建议先「另存为」确认效果，再覆盖原文件</td></tr>
       </table></div>
+      <h2>计算本（.slvr）</h2>
+      <p>打开 <code>.slvr</code> 文件或在首页点「新建计算本」。支持四则运算、变量、百分比、常用函数与备注；无法计算的行显示文件中保存的原结果。</p>
       <h2>常见问题</h2>
       <p><strong>本地文件打不开：</strong>检查是否开启了「允许访问文件网址」。</p>
       <p><strong>「保存」是灰色的：</strong>拖入或按路径打开的文件没有写入权限，用「打开」或「文件夹」打开，或使用「另存为」。</p>

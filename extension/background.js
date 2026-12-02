@@ -1,5 +1,8 @@
-/* 工具栏图标打开查看器；任何受支持的本地文件（拖进浏览器或在地址栏打开）都用查看器展示。 */
+/* 工具栏图标打开查看器；浏览器自己展示不好的本地文件自动用查看器打开。
+ * HTML / PDF / 图片 / 纯文本等浏览器本来就能看的，不抢：拖进查看器或在该标签页点图标才用扩展展示。 */
 importScripts("lib/filetree-core.js"); // 与查看器共用同一份“支持的类型”判断
+
+var AUTO = /\.(md|markdown|mdown|mkd|mdx|json|jsonc|sql|ya?ml|toml|ini|conf|cfg|properties|env|xmind|excalidraw|slvr|xlsx|xlsm|csv|tsv|numbers)$/i;
 
 function viewerUrl(fileUrl) {
   return chrome.runtime.getURL("viewer.html") + (fileUrl ? "?file=" + encodeURIComponent(fileUrl) : "");
@@ -34,7 +37,7 @@ chrome.action.onClicked.addListener(function (tab) {
 chrome.webNavigation.onBeforeNavigate.addListener(
   function (d) {
     var p = d.frameId === 0 && supported(d.url);
-    if (p) {
+    if (p && AUTO.test(p)) {
       whenFileAccess(function () {
         chrome.tabs.update(d.tabId, { url: viewerUrl(p) });
       });

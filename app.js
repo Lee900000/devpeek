@@ -1279,6 +1279,7 @@
     if (/\.(png|jpe?g|gif|webp|svg|bmp|avif|ico)$/.test(lower)) return "image";
     if (/\.xmind$/.test(lower)) return "xmind";
     if (/\.excalidraw$/.test(lower)) return "excalidraw";
+    if (/\.slvr$/.test(lower)) return "calc";
     if (/\.(sql|json)$/.test(lower)) return "code";
     if (/\.(xlsx|xlsm|csv|tsv)$/.test(lower)) return "sheet";
     if (/\.numbers$/.test(lower)) return "numbers";
@@ -1291,11 +1292,12 @@
 
   // pdf/html/image 都是"整页/二进制"文档：存 file+handle+blobUrl，用 iframe 或 img 展示
   function isBinaryKind(kind) {
-    return kind === "pdf" || kind === "html" || kind === "image" || kind === "excalidraw";
+    return kind === "pdf" || kind === "html" || kind === "image" || kind === "excalidraw" || kind === "calc";
   }
   function renderByKind(doc) {
     if (doc.kind === "image") renderImage(doc);
     else if (doc.kind === "excalidraw") renderExcalidraw(doc);
+    else if (doc.kind === "calc") renderCalc(doc);
     else renderEmbed(doc); // pdf / html
   }
 
@@ -1332,6 +1334,7 @@
     if (editMode) leaveEditMode(true); // 切换文档前退出编辑（静默同步当前内容）
     activeDoc = i;
     var d = docs[i];
+    document.body.dataset.kind = d.kind || "markdown"; // 顶栏按钮与版式按类型调整
     document.title = d.name + " · DevPeek";
     renderTabs();
     if (isBinaryKind(d.kind)) renderByKind(d);
@@ -1340,6 +1343,7 @@
   }
 
   function closeDoc(i) {
+    if (docs[i] && docs[i].kind === "calc" && docs[i].dirty && !window.confirm("「" + docs[i].name + "」有未保存的修改，确定关闭吗？")) return;
     if (editMode && i === activeDoc) leaveEditMode(true);
     if (docs[i] && docs[i].blobUrl) {
       URL.revokeObjectURL(docs[i].blobUrl);
@@ -1348,6 +1352,7 @@
     docs.splice(i, 1);
     if (docs.length === 0) {
       activeDoc = -1;
+      document.body.dataset.kind = "none";
       renderTabs();
       document.getElementById("mdv-layout").hidden = true;
       document.getElementById("mdv-landing").hidden = false;
@@ -1723,6 +1728,10 @@
       return d.name === name;
     });
     if (existing >= 0) {
+      if (docs[existing].kind === "calc" && docs[existing].dirty && !window.confirm("「" + name + "」有未保存的修改，用重新打开的内容覆盖吗？")) {
+        switchDoc(existing);
+        return;
+      }
       if (docs[existing].blobUrl) URL.revokeObjectURL(docs[existing].blobUrl);
       docs[existing] = doc;
       switchDoc(existing);
@@ -1737,6 +1746,7 @@
     if (activeDoc < 0) return;
     var doc = docs[activeDoc];
     var idx = activeDoc;
+    if (doc.kind === "calc" && doc.dirty && !window.confirm("刷新会丢弃未保存的修改，继续吗？")) return;
     // pdf/html/image：重新读取文件并重建展示（不比较文本）
     if (isBinaryKind(doc.kind)) {
       if (doc.handle) {
@@ -1861,7 +1871,7 @@
     // 扩展页面的 CSP 禁止内联脚本：HTML 预览交给扩展的沙箱页执行
     if (doc.kind === "html" && window.MDVHtmlSandbox) {
       iframe.title = doc.name;
-      window.MDVHtmlSandbox.show(iframe, doc.file);
+      window.MDVHtmlSandbox.show(iframe, doc.file, doc.handle);
       content.appendChild(iframe);
       window.scrollTo(0, 0);
       return;
@@ -1909,6 +1919,126 @@
     wrap.appendChild(img);
     content.appendChild(wrap);
     window.scrollTo(0, 0);
+  }
+
+  // ---- .slvr 计算本 ----------------------------------------------------------
+  function renderCalc(doc) {
+    var file = doc.file;
+    file
+      .text()
+      .then(function (text) {
+        if (docs[activeDoc] !== doc || doc.file !== file) return;
+        if (!doc.calc || doc.calc.file !== file) {
+          var parsed = window.MDVSoulver.parse(text);
+          doc.calc = { file: file, parsed: parsed, text: parsed.text };
+          doc.dirty = false;
+          renderTabs();
+        }
+        document.getElementById("mdv-landing").hidden = true;
+        var layout = document.getElementById("mdv-layout");
+        layout.hidden = false;
+        layout.classList.remove("mdv-embed-mode");
+        var toc = document.getElementById("mdv-toc");
+        if (toc) toc.style.display = "none";
+        layout.classList.add("mdv-no-toc");
+        var content = document.getElementById("mdv-content");
+        content.innerHTML = "";
+        window.MDVSoulverView.mount(content, {
+          doc: doc.calc.parsed,
+          text: doc.calc.text,
+          onChange: function (t) {
+            doc.calc.text = t;
+            if (!doc.dirty) {
+              doc.dirty = true;
+              renderTabs();
+            }
+          },
+          onSave: function () {
+            saveCalc(doc, false);
+          },
+          onSaveAs: function () {
+            saveCalc(doc, true);
+          },
+        });
+      })
+      .catch(function (e) {
+        showError("打开计算本失败：" + (e && e.message ? e.message : e));
+      });
+  }
+
+  function saveCalc(doc, asNew) {
+    var calc = doc.calc;
+    var saving = calc.text;
+    var out = window.MDVSoulver.serialize(calc.parsed, saving);
+    var writable = doc.handle && doc.handle.createWritable;
+    function write(handle) {
+      return handle.createWritable().then(function (w) {
+        return w.write(out).then(function () {
+          return w.close();
+        });
+      });
+    }
+    function saved(name, handle) {
+      doc.name = name;
+      doc.handle = handle || null;
+      doc.file = new File([out], name);
+      doc.calc = { file: doc.file, parsed: window.MDVSoulver.parse(out), text: calc.text };
+      doc.dirty = calc.text !== saving; // 写盘期间又改过则仍是未保存
+      doc.reload = handle
+        ? function () {
+            return handle.getFile();
+          }
+        : null;
+      renderTabs();
+      if (docs[activeDoc] === doc) renderCalc(doc);
+    }
+    function failed(e) {
+      if (e && e.name === "AbortError") return;
+      window.alert("保存失败：" + (e && e.message ? e.message : e));
+    }
+    if (!asNew && writable) {
+      if (!doc.overwriteOk && !window.confirm("覆盖原文件「" + doc.name + "」？\n建议第一次先用「另存为」，确认 Soulver 能正常打开。")) return;
+      doc.overwriteOk = true;
+      write(doc.handle)
+        .then(function () {
+          saved(doc.name, doc.handle);
+        })
+        .catch(failed);
+      return;
+    }
+    var suggested = doc.name.replace(/\.slvr$/i, "") + "-编辑.slvr";
+    if (!window.showSaveFilePicker) {
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([out], { type: "application/json" }));
+      a.download = suggested;
+      a.click();
+      setTimeout(function () {
+        URL.revokeObjectURL(a.href);
+      }, 1000);
+      saved(doc.name, null);
+      return;
+    }
+    window
+      .showSaveFilePicker({ suggestedName: suggested, types: [{ description: "计算本", accept: { "application/json": [".slvr"] } }] })
+      .then(function (target) {
+        return write(target).then(function () {
+          doc.overwriteOk = true;
+          saved(target.name, target);
+        });
+      })
+      .catch(failed);
+  }
+
+  function newCalc() {
+    var n = 1;
+    var taken = function (name) {
+      return docs.some(function (d) {
+        return d.name === name;
+      });
+    };
+    while (taken("未命名计算本" + n + ".slvr")) n++;
+    var name = "未命名计算本" + n + ".slvr";
+    addBinaryDoc(name, "calc", new File([window.MDVSoulver.blank()], name), null);
   }
 
   // .excalidraw：转成 SVG 后放进画布查看器（<img> 内的 SVG 不执行脚本）
@@ -2455,7 +2585,7 @@
                   "text/csv": [".csv", ".tsv"],
                   "application/octet-stream": [".numbers"],
                   "application/pdf": [".pdf"],
-                  "application/json": [".excalidraw"],
+                  "application/json": [".excalidraw", ".slvr"],
                   "text/html": [".html", ".htm"],
                   "image/*": [
                     ".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg", ".bmp", ".avif", ".ico",
@@ -2478,7 +2608,7 @@
     // ---- 粘贴本地路径 → 提示并弹出选择框定位文件 ------------------------------
     // 浏览器不允许网页凭路径字符串读取本地文件，所以只识别路径、取出文件名，
     // 由用户在系统选择框里确认一次（选择框需要点击/回车触发）。
-    var PATH_RE = /\.(md|markdown|mdown|mkd|mdx|txt|html?|pdf|png|jpe?g|gif|webp|svg|bmp|avif|ico|xmind|excalidraw|sql|json|xlsx|xlsm|csv|tsv|numbers)$/i;
+    var PATH_RE = /\.(md|markdown|mdown|mkd|mdx|txt|html?|pdf|png|jpe?g|gif|webp|svg|bmp|avif|ico|xmind|excalidraw|slvr|sql|json|xlsx|xlsm|csv|tsv|numbers)$/i;
     var pathBar = null;
     function parsePastedPath(text) {
       var t = (text || "").trim().replace(/^["']|["']$/g, "");
@@ -2689,6 +2819,15 @@
 
     document.getElementById("mdv-open-btn").addEventListener("click", pick);
     document.getElementById("mdv-landing-open").addEventListener("click", pick);
+    var calcBtn = document.getElementById("mdv-landing-calc");
+    if (calcBtn) calcBtn.addEventListener("click", newCalc);
+    document.getElementById("mdv-calc-btn").addEventListener("click", newCalc);
+    window.addEventListener("beforeunload", function (e) {
+      if (docs.some(function (d) { return d.kind === "calc" && d.dirty; })) {
+        e.preventDefault();
+        e.returnValue = "";
+      }
+    });
 
     var refreshBtn = document.getElementById("mdv-refresh-btn");
     if (refreshBtn) refreshBtn.addEventListener("click", refreshActive);

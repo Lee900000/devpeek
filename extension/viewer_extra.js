@@ -37,7 +37,9 @@
             return res.blob();
           })
           .then(function (blob) {
-            return new File([blob], name, { type: MIME[ext] || "text/plain" });
+            var file = new File([blob], name, { type: MIME[ext] || "text/plain" });
+            file.sourceUrl = url; // HTML 预览据此找同目录的脚本和样式
+            return file;
           })
           .catch(function () {
             throw new Error("无法读取 " + name + "。请确认路径存在，并在扩展详情页开启「允许访问文件网址」");
@@ -62,6 +64,8 @@
   input.addEventListener("keydown", function (e) {
     if (e.key === "Enter") loadPath(input.value);
   });
+
+  window.MDVPathHandle = pathHandle; // HTML 预览里的相对链接按路径打开时用
 
   var f = new URLSearchParams(location.search).get("file");
   if (f) {
