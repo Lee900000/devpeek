@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Markdown Show — 拖拽即渲染",
-  "version": "1.1.0",
-  "description": "自动接管 .md/.markdown 等 Markdown 链接并美观渲染；支持粘贴本地路径、拖拽文件、代码高亮、目录、亮/暗主题与 Mermaid 图表。",
+  "name": "DevPeek 开发者预览器",
+  "version": "1.2.1",
+  "description": "在浏览器里展示 Markdown、JSON/接口 Mock、SQL 与配置、PDF、HTML、图片、XMind、Excalidraw（可编辑）、Excel/CSV。",
   "icons": {
     "16": "icons/icon16.png",
     "48": "icons/icon48.png",
@@ -14,20 +14,17 @@
       "48": "icons/icon48.png",
       "128": "icons/icon128.png"
     },
-    "default_title": "Markdown Show：打开查看器"
+    "default_title": "DevPeek：打开查看器"
   },
   "background": {
     "service_worker": "background.js"
   },
-  "host_permissions": ["file:///*"],
+  "host_permissions": [
+    "file:///*"
+  ],
   "content_scripts": [
     {
       "matches": [
-        "file:///*.md",
-        "file:///*.markdown",
-        "file:///*.mdown",
-        "file:///*.mkd",
-        "file:///*.mdx",
         "*://*/*.md",
         "*://*/*.markdown",
         "*://*/*.mdown",
@@ -41,15 +38,30 @@
         "lib/mermaid.min.js",
         "content.js"
       ],
-      "css": ["viewer.css"],
+      "css": [
+        "viewer.css"
+      ],
       "run_at": "document_idle",
       "all_frames": false
     }
   ],
   "web_accessible_resources": [
     {
-      "resources": ["lib/hljs-light.css", "lib/hljs-dark.css"],
-      "matches": ["<all_urls>"]
+      "resources": [
+        "lib/hljs-light.css",
+        "lib/hljs-dark.css"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
     }
-  ]
+  ],
+  "permissions": [
+    "webNavigation"
+  ],
+  "sandbox": {
+    "pages": [
+      "sandbox.html"
+    ]
+  }
 }

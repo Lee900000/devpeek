@@ -1,0 +1,35 @@
+/* 落地页的本地路径输入框 */
+.mdv-path-row {
+  display: flex;
+  gap: var(--sp-2);
+  margin: 0 0 var(--sp-4);
+}
+#mdv-path-input {
+  flex: 1;
+  height: 44px;
+  border: 1px solid var(--mdv-border);
+  background: var(--mdv-bg);
+  color: var(--mdv-fg);
+  border-radius: var(--r-sm);
+  padding: 0 var(--sp-3);
+  font-size: var(--fs-small);
+  font-family: "SF Mono", SFMono-Regular, Consolas, Menlo, monospace;
+  transition: border-color var(--transition);
+}
+#mdv-path-input:focus {
+  outline: none;
+  border-color: var(--mdv-accent);
+}
+#mdv-path-go {
+  border: none;
+  background: var(--mdv-accent);
+  color: #fff;
+  border-radius: var(--r-sm);
+  height: 44px;
+  padding: 0 var(--sp-4);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--transition);
+}
+#mdv-path-go:hover { background: var(--mdv-accent-hover); }

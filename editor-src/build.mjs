@@ -22,6 +22,7 @@ await build({
   logLevel: "warning",
 });
 await cp("index.html", out + "/index.html");
+await cp("asset-path.js", out + "/asset-path.js"); // 单独文件：扩展的 CSP 不允许内联脚本
 const pkg = "node_modules/@excalidraw/excalidraw/";
 await cp(pkg + "dist/prod/fonts", out + "/fonts", { recursive: true });
 const license = `Excalidraw (https://github.com/excalidraw/excalidraw) — MIT License

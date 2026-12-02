@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>使用与安装 · DevPeek</title>
+    <link rel="icon" href="icons/icon128.png" />
+    <link rel="stylesheet" href="pages.css" />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="about.html"><img src="icons/icon128.png" alt="" />DevPeek</a>
+      <nav><a href="about.html">功能介绍</a><a href="help.html">使用与安装</a><a href="privacy.html">隐私政策</a><a href="./index.html">打开应用</a></nav>
+    </header>
+    <main>
+      <h1>使用与安装</h1>
+      <h2>网页版</h2>
+      <p>打开<a href="./index.html">应用页面</a>，拖入文件、点「打开」或「文件夹」。可在浏览器里安装成桌面应用。</p>
+      <h2 id="extension">Chrome 扩展（本地加载）</h2>
+      <p>需要本机有 Git 和 Node.js。在项目目录执行：</p>
+      <pre><code>node scripts/build-extension.mjs</code></pre>
+      <ol>
+        <li>打开 <code>chrome://extensions/</code>，开启「开发者模式」。</li>
+        <li>「加载已解压的扩展程序」，选择生成的 <code>extension-dist</code> 目录。</li>
+        <li>在扩展详情页开启「<strong>允许访问文件网址</strong>」。</li>
+      </ol>
+      <div class="scroll"><table>
+        <tr><th>场景</th><th>行为</th></tr>
+        <tr><td>把受支持的本地文件拖进 Chrome（标签栏、地址栏或空白页）</td><td>自动进入查看器</td></tr>
+        <tr><td>把文件拖进查看器页面</td><td>直接加载，可多个、用标签切换</td></tr>
+        <tr><td>网页上的 .md 链接</td><td>原地渲染</td></tr>
+      </table></div>
+      <h2>Excalidraw 操作</h2>
+      <div class="scroll"><table>
+        <tr><th>操作</th><th>方法</th></tr>
+        <tr><td>移动</td><td>拖动、滚轮或触控板滑动、方向键</td></tr>
+        <tr><td>缩放</td><td>Ctrl/⌘ + 滚轮、捏合、<code>+</code> <code>-</code>；<code>0</code> 回到 100%，<code>Shift+1</code> 看全图</td></tr>
+        <tr><td>编辑</td><td>左下角「编辑」。建议先「另存为」确认效果，再覆盖原文件</td></tr>
+      </table></div>
+      <h2>常见问题</h2>
+      <p><strong>本地文件打不开：</strong>检查是否开启了「允许访问文件网址」。</p>
+      <p><strong>「保存」是灰色的：</strong>拖入或按路径打开的文件没有写入权限，用「打开」或「文件夹」打开，或使用「另存为」。</p>
+      <p><strong>网页版更新后没变化：</strong>强制刷新（Cmd/Ctrl + Shift + R）。</p>
+    </main>
+    <footer>DevPeek 开发者预览器 · 内置开源组件 Excalidraw（MIT）、marked、highlight.js、Mermaid、DOMPurify。</footer>
+  </body>
+</html>

@@ -1,4 +1,4 @@
-/* Markdown Show — standalone web app styles.
+/* DevPeek — standalone web app styles.
  * Token-first: 颜色/间距/圆角/字阶/阴影全部走 CSS 变量，组件禁止裸写数值。 */
 
 /* ================= Design Tokens =================
@@ -1469,3 +1469,6 @@ mark.mdv-hit-active {
 .mdv-xedit-btn { padding: 5px 14px; border: 1px solid rgba(127, 127, 127, 0.4); border-radius: 6px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
 .mdv-xedit-btn:disabled { opacity: 0.45; cursor: default; }
 .mdv-xedit-frame { flex: 1; width: 100%; border: 0; background: #fff; }
+
+.mdv-landing-links { margin-top: var(--sp-4); font-size: 13px; }
+.mdv-landing-links a { color: var(--mdv-accent); }

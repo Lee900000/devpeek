@@ -1,15 +1,23 @@
 {
-  "name": "Markdown Show",
-  "short_name": "MD Show",
-  "description": "在浏览器里拖拽即渲染 Markdown：代码高亮、目录、亮/暗主题、Mermaid。",
+  "name": "DevPeek 开发者预览器",
+  "short_name": "DevPeek",
+  "description": "Markdown、JSON/接口 Mock、配置、PDF、图片、XMind、Excalidraw、表格，拖进浏览器即看。",
   "start_url": ".",
   "scope": ".",
   "display": "standalone",
   "background_color": "#ffffff",
-  "theme_color": "#0969da",
+  "theme_color": "#0f766e",
   "icons": [
-    { "src": "icons/icon192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icons/icon512.png", "sizes": "512x512", "type": "image/png" },
+    {
+      "src": "icons/icon192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
     {
       "src": "icons/icon512.png",
       "sizes": "512x512",

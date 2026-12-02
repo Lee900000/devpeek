@@ -1,4 +1,4 @@
-# Markdown Show
+# DevPeek 开发者预览器
 
 拖拽即渲染的 Markdown 展示工具。两种用法：
 
@@ -23,7 +23,7 @@
 
 ## 网页版（推荐）
 
-在线访问：`https://kary2999.github.io/markdownShow/`
+在线访问：`https://lee900000.github.io/devpeek/`
 
 - 支持离线（Service Worker 缓存）与安装到桌面（PWA）
 - 文件夹管理、保存、粘贴路径依赖 **File System Access API**，需要 Chrome / Edge 等 Chromium 内核浏览器；Safari / Firefox 只能用拖拽或「打开」选文件
@@ -202,19 +202,27 @@ python3 -m http.server 4599
 
 ## Chrome 扩展
 
-见 [`extension/`](extension/)。
+扩展复用网页版的全部功能。先生成扩展目录（网页版代码 + `extension/` 里的扩展专有文件）：
+
+```bash
+node scripts/build-extension.mjs
+```
 
 1. 打开 `chrome://extensions/` → 开启开发者模式
-2. 「加载已解压的扩展程序」→ 选择 `extension/` 目录
-3. **开启「允许访问文件网址」**（详情页里）：接管本地 `.md` 与路径读取都依赖它
+2. 「加载已解压的扩展程序」→ 选择生成的 **`extension-dist/`** 目录（`extension/` 只放源文件，不能直接加载）
+3. 在详情页**开启「允许访问文件网址」**：接管本地文件、按路径读取都依赖它
 
-能力：
+更新代码后重新执行构建命令，再在扩展页点「重新加载」。
 
-- **自动接管**：打开任何 `.md/.markdown/.mdown/.mkd/.mdx` 链接（file:// 或 http(s)://）自动渲染
-- **查看器页面**：点工具栏图标打开，支持
-  - 粘贴本地绝对路径（如 `/Users/you/doc.md`）→ 直接展示
-  - 拖拽 / 选择多个文件，Tab 切换
-- 也可用 URL 直达：`viewer.html?file=/Users/you/doc.md`
+| 场景 | 行为 |
+|---|---|
+| 把任何受支持的本地文件拖进 Chrome，或在地址栏打开 | 自动用查看器展示（需开启「允许访问文件网址」） |
+| 把文件拖进查看器页面 | 直接加载，可多个 |
+| 网页上的 `.md` 链接 | 原地渲染 |
+| 点扩展图标 | 打开查看器：拖拽、打开文件/文件夹、粘贴本地绝对路径 |
+| URL 直达 | `viewer.html?file=/Users/you/data.json` |
+
+限制：按路径打开的文件是只读来源，要写回原文件请用「打开」或「文件夹」；HTML 预览在沙箱页运行，页面里引用的外部脚本可能被扩展安全策略拦截。
 
 ## 目录结构
 

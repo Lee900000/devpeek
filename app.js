@@ -1,4 +1,4 @@
-/* Markdown Show — standalone web app.
+/* DevPeek — standalone web app.
  * Drag a .md file (or pick one) and render it in-browser. PWA-installable. */
 (function () {
   "use strict";
@@ -1332,7 +1332,7 @@
     if (editMode) leaveEditMode(true); // 切换文档前退出编辑（静默同步当前内容）
     activeDoc = i;
     var d = docs[i];
-    document.title = d.name + " · Markdown Show";
+    document.title = d.name + " · DevPeek";
     renderTabs();
     if (isBinaryKind(d.kind)) renderByKind(d);
     else render(d.raw);
@@ -1351,7 +1351,7 @@
       renderTabs();
       document.getElementById("mdv-layout").hidden = true;
       document.getElementById("mdv-landing").hidden = false;
-      document.title = "Markdown Show · 拖拽即渲染";
+      document.title = "DevPeek · 开发者预览器";
       updateEditToolbar();
       return;
     }
@@ -1637,7 +1637,7 @@
               doc.name = h.name;
               doc.readonly = false;
               doc.dirty = false;
-              document.title = h.name + " · Markdown Show";
+              document.title = h.name + " · DevPeek";
               renderTabs();
               flashSave("已另存");
             });
@@ -1858,6 +1858,14 @@
 
     var iframe = document.createElement("iframe");
     iframe.className = "mdv-embed";
+    // 扩展页面的 CSP 禁止内联脚本：HTML 预览交给扩展的沙箱页执行
+    if (doc.kind === "html" && window.MDVHtmlSandbox) {
+      iframe.title = doc.name;
+      window.MDVHtmlSandbox.show(iframe, doc.file);
+      content.appendChild(iframe);
+      window.scrollTo(0, 0);
+      return;
+    }
     iframe.title = doc.name;
     if (doc.kind === "html") {
       // 不含 allow-same-origin：脚本可运行但被隔离，无法访问本站数据
@@ -1939,7 +1947,7 @@
                 window.MDVExcalidrawEdit.open({
                   name: doc.name,
                   text: text,
-                  handle: doc.handle,
+                  handle: doc.handle && doc.handle.createWritable ? doc.handle : null, // 只读来源（按路径读取）不能写回
                   lastModified: file.lastModified,
                   onSaved: function (saved) {
                     doc.file = saved;
@@ -2779,7 +2787,8 @@
       }
     });
 
-    if ("serviceWorker" in navigator) {
+    // 扩展页面不需要离线缓存（资源本就在本地）
+    if ("serviceWorker" in navigator && location.protocol !== "chrome-extension:") {
       window.addEventListener("load", function () {
         navigator.serviceWorker.register("sw.js").catch(function () {});
       });

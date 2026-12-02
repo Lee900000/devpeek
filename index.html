@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Markdown Show · 拖拽即渲染</title>
+    <title>DevPeek · 开发者预览器</title>
     <meta
       name="description"
-      content="在浏览器里直接把 Markdown 拖进来即渲染：代码高亮、目录、亮/暗主题、Mermaid。可装到桌面像 App 一样打开。"
+      content="DevPeek 开发者预览器：Markdown、JSON/接口 Mock、配置、PDF、图片、XMind、Excalidraw、表格，拖进浏览器即看。"
     />
     <link rel="manifest" href="manifest.webmanifest" />
     <meta name="theme-color" content="#0969da" />
@@ -15,14 +15,14 @@
 
     <link id="mdv-hljs-light" rel="stylesheet" href="lib/hljs-light.css" />
     <link id="mdv-hljs-dark" rel="stylesheet" href="lib/hljs-dark.css" disabled />
-    <link rel="stylesheet" href="app.css?v=26" />
+    <link rel="stylesheet" href="app.css?v=27" />
   </head>
   <body>
     <!-- 统一顶栏：品牌 + Tab + 操作 -->
     <header id="mdv-topbar">
       <div class="mdv-brand">
-        <span class="mdv-brand-mark">M</span>
-        <span class="mdv-brand-name">Markdown Show</span>
+        <span class="mdv-brand-mark">D</span>
+        <span class="mdv-brand-name">DevPeek</span>
       </div>
       <div id="mdv-tabs" hidden></div>
       <div id="mdv-toolbar">
@@ -66,7 +66,7 @@
     <div id="mdv-landing">
       <div class="mdv-landing-card">
         <div class="mdv-logo">📄</div>
-        <h1>Markdown Show</h1>
+        <h1>DevPeek 开发者预览器</h1>
         <p>把 <code>.md</code> / <code>.pdf</code> / <code>.html</code> / 图片 拖到这里，或直接粘贴文件路径。</p>
         <button id="mdv-landing-open">选择文件</button>
         <ul class="mdv-features">
@@ -77,7 +77,10 @@
           <li>🧠 XMind 导图</li>
           <li>🗄 SQL / JSON / YAML / 配置</li>
           <li>📊 Excel / CSV</li>
+          <li>✏️ Excalidraw 预览与编辑</li>
+          <li>🧪 接口 Mock</li>
         </ul>
+        <p class="mdv-landing-links"><a href="about.html">功能介绍</a> · <a href="help.html">使用与安装</a> · <a href="privacy.html">隐私政策</a></p>
       </div>
     </div>
 
@@ -116,7 +119,7 @@
     <script src="lib/excalidraw-edit.js?v=2"></script>
     <script src="lib/mock-api.js?v=3"></script>
     <script src="lib/sheet-core.js?v=1"></script>
-    <script src="app.js?v=35"></script>
+    <script src="app.js?v=37"></script>
     <script src="filemanager.js?v=5"></script>
     <script src="embed.js?v=1"></script>
   </body>

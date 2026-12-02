@@ -17,7 +17,7 @@ async function start() {
   const host = window.parent && window.parent.MDVEditorHost;
   const root = createRoot(document.getElementById("root"));
   if (!host) {
-    root.render(<p style={{ padding: 24 }}>请在 Markdown Show 里打开 .excalidraw 文件后点击「编辑」。</p>);
+    root.render(<p style={{ padding: 24 }}>请在 DevPeek 里打开 .excalidraw 文件后点击「编辑」。</p>);
     return;
   }
   try {

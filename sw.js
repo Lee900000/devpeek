@@ -1,6 +1,6 @@
 /* Service worker — network-first for the app shell so updates land immediately,
  * cache fallback for offline. Bump CACHE on every release. */
-var CACHE = "markdown-show-v37";
+var CACHE = "devpeek-v39";
 var ASSETS = [
   "./",
   "index.html",
@@ -15,6 +15,10 @@ var ASSETS = [
   "lib/sheet-core.js",
   "filemanager.js",
   "embed.js",
+  "about.html",
+  "help.html",
+  "privacy.html",
+  "pages.css",
   "manifest.webmanifest",
   "lib/marked.min.js",
   "lib/purify.min.js",
