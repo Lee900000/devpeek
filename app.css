@@ -1440,3 +1440,32 @@ mark.mdv-hit-active {
   font-size: var(--fs-caption);
 }
 .mdv-fm-tree[hidden], .mdv-fm-index[hidden], .mdv-fm-status[hidden], .mdv-fm-selection[hidden], .mdv-fm-actions[hidden] { display: none; }
+
+/* ================= Excalidraw 画布查看器 ================= */
+.mdv-canvas { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; overflow: hidden; background: #fff; }
+.mdv-canvas-stage { position: absolute; inset: 0; overflow: hidden; cursor: grab; touch-action: none; user-select: none; }
+.mdv-canvas-stage.mdv-canvas-grabbing { cursor: grabbing; }
+/* 必须压过正文的 img 样式（max-width:100% 等），否则放大后宽度被钳住、内容错位 */
+.mdv-canvas .mdv-canvas-img { position: absolute; left: 0; top: 0; max-width: none !important; max-height: none !important; margin: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none; cursor: inherit; pointer-events: none; }
+.mdv-canvas-tools { position: absolute; left: 16px; bottom: 16px; display: flex; gap: 2px; padding: 4px; border-radius: 10px; background: var(--mdv-surface); box-shadow: var(--shadow-md); }
+.mdv-canvas-btn { min-width: 36px; height: 32px; padding: 0 8px; border: 0; border-radius: 6px; background: transparent; color: inherit; font: inherit; font-size: 13px; cursor: pointer; }
+.mdv-canvas-btn:hover { background: rgba(127, 127, 127, 0.18); }
+.mdv-canvas-hint { position: absolute; right: 16px; bottom: 16px; max-width: 45%; font-size: 12px; color: #888; pointer-events: none; }
+.mdv-canvas-side { position: absolute; top: 12px; right: 12px; bottom: 56px; width: 300px; min-width: 200px; max-width: 80%; display: flex; flex-direction: column; gap: 8px; padding: 10px; border-radius: 10px; background: var(--mdv-surface); box-shadow: var(--shadow-md); resize: horizontal; overflow: hidden; direction: rtl; }
+.mdv-canvas-side > * { direction: ltr; }
+.mdv-canvas-side[hidden], .mdv-canvas-item[hidden] { display: none; }
+.mdv-canvas-search { padding: 6px 8px; border-radius: 6px; border: 1px solid rgba(127, 127, 127, 0.35); background: transparent; color: inherit; font: inherit; font-size: 13px; }
+.mdv-canvas-list { flex: 1; overflow: auto; }
+.mdv-canvas-item { display: block; width: 100%; padding: 6px 8px; border: 0; border-radius: 6px; background: transparent; color: inherit; font: inherit; font-size: 13px; text-align: left; white-space: pre-wrap; cursor: pointer; }
+.mdv-canvas-item:hover { background: rgba(127, 127, 127, 0.18); }
+@media (max-width: 700px) { .mdv-canvas-hint { display: none; } }
+@media print { .mdv-canvas { position: static; height: auto; } .mdv-canvas-tools, .mdv-canvas-hint, .mdv-canvas-side { display: none; } }
+
+/* ================= Excalidraw 编辑浮层 ================= */
+.mdv-xedit { position: fixed; inset: 0; z-index: 1000; display: flex; flex-direction: column; background: var(--mdv-surface); }
+.mdv-xedit-bar { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 1px solid rgba(127, 127, 127, 0.3); font-size: 13px; }
+.mdv-xedit-title { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mdv-xedit-status { flex: 1; color: #888; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mdv-xedit-btn { padding: 5px 14px; border: 1px solid rgba(127, 127, 127, 0.4); border-radius: 6px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.mdv-xedit-btn:disabled { opacity: 0.45; cursor: default; }
+.mdv-xedit-frame { flex: 1; width: 100%; border: 0; background: #fff; }

@@ -1278,6 +1278,7 @@
     if (/\.html?$/.test(lower)) return "html";
     if (/\.(png|jpe?g|gif|webp|svg|bmp|avif|ico)$/.test(lower)) return "image";
     if (/\.xmind$/.test(lower)) return "xmind";
+    if (/\.excalidraw$/.test(lower)) return "excalidraw";
     if (/\.(sql|json)$/.test(lower)) return "code";
     if (/\.(xlsx|xlsm|csv|tsv)$/.test(lower)) return "sheet";
     if (/\.numbers$/.test(lower)) return "numbers";
@@ -1290,10 +1291,11 @@
 
   // pdf/html/image 都是"整页/二进制"文档：存 file+handle+blobUrl，用 iframe 或 img 展示
   function isBinaryKind(kind) {
-    return kind === "pdf" || kind === "html" || kind === "image";
+    return kind === "pdf" || kind === "html" || kind === "image" || kind === "excalidraw";
   }
   function renderByKind(doc) {
     if (doc.kind === "image") renderImage(doc);
+    else if (doc.kind === "excalidraw") renderExcalidraw(doc);
     else renderEmbed(doc); // pdf / html
   }
 
@@ -1901,6 +1903,62 @@
     window.scrollTo(0, 0);
   }
 
+  // .excalidraw：转成 SVG 后放进画布查看器（<img> 内的 SVG 不执行脚本）
+  function renderExcalidraw(doc) {
+    var file = doc.file;
+    file
+      .text()
+      .then(function (text) {
+        if (docs[activeDoc] !== doc || doc.file !== file) return; // 读取期间已切换/刷新
+        if (!window.MDVExcalidraw || !window.MDVCanvasView) throw new Error("Excalidraw 查看组件未加载");
+        var res = window.MDVExcalidraw.render(text);
+
+        document.getElementById("mdv-landing").hidden = true;
+        var layout = document.getElementById("mdv-layout");
+        layout.hidden = false;
+        layout.classList.remove("mdv-embed-mode");
+        var toc = document.getElementById("mdv-toc");
+        if (toc) toc.style.display = "none";
+        layout.classList.add("mdv-no-toc");
+        var content = document.getElementById("mdv-content");
+        content.innerHTML = "";
+
+        if (doc.blobUrl) URL.revokeObjectURL(doc.blobUrl);
+        doc.blobUrl = URL.createObjectURL(new Blob([res.svg], { type: "image/svg+xml" }));
+        window.scrollTo(0, 0);
+        window.MDVCanvasView.mount(content, {
+          src: doc.blobUrl,
+          width: res.width,
+          height: res.height,
+          alt: doc.name,
+          texts: res.textBoxes,
+          note: res.skipped.length ? "已跳过：" + res.skipped.join("、") : "",
+          view: doc.view, // 切换标签/刷新后保留视图位置
+          onEdit: window.MDVExcalidrawEdit
+            ? function () {
+                window.MDVExcalidrawEdit.open({
+                  name: doc.name,
+                  text: text,
+                  handle: doc.handle,
+                  lastModified: file.lastModified,
+                  onSaved: function (saved) {
+                    doc.file = saved;
+                    if (docs[activeDoc] === doc) renderByKind(doc);
+                  },
+                  onSavedAs: loadHandle, // 另存出的新文件开一个新标签
+                });
+              }
+            : null,
+          onView: function (v) {
+            doc.view = v;
+          },
+        });
+      })
+      .catch(function (e) {
+        showError("打开 Excalidraw 失败：" + (e && e.message ? e.message : e));
+      });
+  }
+
   function showError(msg) {
     var landing = document.getElementById("mdv-landing");
     landing.hidden = false;
@@ -2389,6 +2447,7 @@
                   "text/csv": [".csv", ".tsv"],
                   "application/octet-stream": [".numbers"],
                   "application/pdf": [".pdf"],
+                  "application/json": [".excalidraw"],
                   "text/html": [".html", ".htm"],
                   "image/*": [
                     ".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg", ".bmp", ".avif", ".ico",
@@ -2411,7 +2470,7 @@
     // ---- 粘贴本地路径 → 提示并弹出选择框定位文件 ------------------------------
     // 浏览器不允许网页凭路径字符串读取本地文件，所以只识别路径、取出文件名，
     // 由用户在系统选择框里确认一次（选择框需要点击/回车触发）。
-    var PATH_RE = /\.(md|markdown|mdown|mkd|mdx|txt|html?|pdf|png|jpe?g|gif|webp|svg|bmp|avif|ico|xmind|sql|json|xlsx|xlsm|csv|tsv|numbers)$/i;
+    var PATH_RE = /\.(md|markdown|mdown|mkd|mdx|txt|html?|pdf|png|jpe?g|gif|webp|svg|bmp|avif|ico|xmind|excalidraw|sql|json|xlsx|xlsm|csv|tsv|numbers)$/i;
     var pathBar = null;
     function parsePastedPath(text) {
       var t = (text || "").trim().replace(/^["']|["']$/g, "");

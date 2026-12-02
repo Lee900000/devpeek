@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Excalidraw 编辑器</title>
+    <link rel="stylesheet" href="main.css" />
+    <style>html, body, #root { margin: 0; width: 100%; height: 100%; overflow: hidden; }</style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <!-- 字体从本目录加载，不访问外部 CDN -->
+    <script>window.EXCALIDRAW_ASSET_PATH = new URL("./", location.href).href;</script>
+    <script type="module" src="main.js"></script>
+  </body>
+</html>

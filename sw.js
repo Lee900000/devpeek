@@ -1,6 +1,6 @@
 /* Service worker — network-first for the app shell so updates land immediately,
  * cache fallback for offline. Bump CACHE on every release. */
-var CACHE = "markdown-show-v34";
+var CACHE = "markdown-show-v37";
 var ASSETS = [
   "./",
   "index.html",
@@ -8,6 +8,9 @@ var ASSETS = [
   "app.js",
   "lib/filetree-core.js",
   "lib/xmind-core.js",
+  "lib/excalidraw-core.js",
+  "lib/canvas-view.js",
+  "lib/excalidraw-edit.js",
   "lib/mock-api.js",
   "lib/sheet-core.js",
   "filemanager.js",
